@@ -1,0 +1,118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Georgia", serif;
+    background-color: #0a0a0a;
+    color: #e9e9e9;
+    text-align: center;
+    padding: 30px;
+    overflow-x: hidden;
+    background-image: url('https://media.tenor.com/nXIwh9ZivvcAAAAi/gregor-samsa.gif'); /* insetos de fundo */
+    background-repeat: repeat;
+    background-size: 40px 40px; /* insetos ajustados */
+}
+
+/* Fundo glitch discreto */
+#bg-insetos {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("https://media.tenor.com/nXIwh9ZivvcAAAAi/gregor-samsa.gif") repeat;
+    opacity: 0.08;
+    animation: glitchMove 8s infinite linear;
+    z-index: -2;
+}
+
+@keyframes glitchMove {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(-15px,10px); }
+    100% { transform: translate(0,0); }
+}
+
+/* ===== Container do painel ===== */
+.container {
+    background-color: #000000; /* painel preto */
+    padding: 20px;
+    border-radius: 10px;
+    width: 350px; /* ajustado para caber GIF, mensagem e inputs */
+    margin: 50px auto;
+    box-shadow: 0 0 20px rgba(200,0,0,0.5);
+    text-align: center;
+}
+
+.titulo {
+    font-size: 1.8rem;
+    text-shadow: 0 0 8px #c40000;
+    margin-bottom: 10px;
+}
+
+input, button {
+    margin: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+}
+
+input {
+    width: 90%;
+    background: #1b1b1b;
+    color: #fff;
+    border: 1px solid #444;
+}
+
+button {
+    background: #4e0000;
+    color: #fff;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #7a0000;
+    transform: scale(1.05);
+}
+
+/* Mensagem e imagem */
+#mensagem-motivacional {
+    padding: 10px;
+    margin-top: 15px;
+    font-style: italic;
+    min-height: 50px;
+    transition: .3s;
+}
+
+#imagem-humor img {
+    margin-top: 10px;
+    width: 120px; /* ajustado para caber no container */
+    max-height: 120px;
+}
+
+/* ===== EFEITO DE METAMORFOSE MARCANTE ===== */
+.metamorfose {
+    animation: metamorfose-marcante 1.8s ease-in-out forwards;
+}
+
+@keyframes metamorfose-marcante {
+    0% {
+        filter: hue-rotate(0deg) brightness(100%) saturate(100%) contrast(120%);
+    }
+    20% {
+        filter: hue-rotate(120deg) brightness(150%) saturate(250%) contrast(180%);
+    }
+    50% {
+        filter: hue-rotate(240deg) brightness(180%) saturate(300%) contrast(200%);
+    }
+    80% {
+        filter: hue-rotate(300deg) brightness(140%) saturate(220%) contrast(170%);
+    }
+    100% {
+        filter: hue-rotate(360deg) brightness(120%) saturate(180%) contrast(150%);
+    }
+}
